@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic Gate &amp; Circuit Theorem Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="no-print">
+    <h1>Logic Gate &amp; Circuit Theorem Simulator</h1>
+    <div class="row">
+      <button id="copyBtn" type="button">Copy link</button>
+      <button id="themeBtn" type="button">Light theme</button>
+    </div>
+  </header>
+
+  <nav class="row no-print" aria-label="Tools">
+    <button type="button" data-tab="logic">Logic circuits</button>
+    <button type="button" data-tab="solver">Thevenin / Norton</button>
+  </nav>
+
+  <main>
+    <section id="logic">
+      <div class="picker no-print">
+        <div class="row" id="gateButtons" aria-label="Gates"></div>
+        <div class="row" id="presetButtons" aria-label="Combinational presets"></div>
+      </div>
+
+      <div class="print-only">
+        <p>Name: ______________________ &nbsp; Roll no: ____________ &nbsp; Date: ____________</p>
+      </div>
+      <h2 id="title"></h2>
+      <p id="expression"></p>
+
+      <div class="workspace">
+        <div>
+          <div class="row no-print" id="switches"></div>
+          <div class="board"><svg id="diagram" role="img"></svg></div>
+          <p id="status" aria-live="polite"></p>
+          <p class="hint no-print">Keys: <kbd>1</kbd> A, <kbd>2</kbd> B, <kbd>3</kbd> C, <kbd>R</kbd> reset</p>
+          <button class="no-print" id="printBtn" type="button">Print lab sheet</button>
+        </div>
+        <div class="table-wrap">
+          <table id="truth"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="solver" hidden>
+      <h2>Thevenin / Norton quick solver</h2>
+      <div class="workspace">
+        <div class="fields">
+          <label>Open-circuit voltage V<sub>oc</sub> (V)
+            <input id="voc" type="number" step="any" placeholder="12"></label>
+          <label>Short-circuit current I<sub>sc</sub> (A)
+            <input id="isc" type="number" step="any" placeholder="2"></label>
+          <label>Load resistance R<sub>L</sub> (Ω, optional)
+            <input id="rl" type="number" step="any" min="0" placeholder="4"></label>
+        </div>
+        <div id="solution" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
