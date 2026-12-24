@@ -1,0 +1,100 @@
+/* ---------- Theme tokens ---------- */
+:root {
+  --bg: #0f1826; --panel: #172337; --text: #e7eef8; --muted: #94a3b8;
+  --line: #2b3b55; --off: #64748b; --on: #22e58a; --on-soft: #22e58a26;
+  --warn: #f6b94a;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fb; --panel: #ffffff; --text: #152033; --muted: #526077;
+  --line: #cdd7e5; --off: #8491a5; --on: #07894c; --on-soft: #07894c1f;
+  --warn: #9a5b00;
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 1100px; padding: 1rem;
+  background: var(--bg); color: var(--text);
+  font: 15px/1.55 system-ui, sans-serif;
+}
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { margin: 1.2rem 0 0; font-size: 1.2rem; }
+header { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+nav { border-bottom: 1px solid var(--line); margin: 1rem 0; padding-bottom: .75rem; }
+[hidden], .print-only { display: none !important; }
+
+/* ---------- Controls ---------- */
+button, input {
+  font: inherit; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: .45rem .8rem;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+button[aria-pressed="true"], button[aria-checked="true"] { border-color: var(--on); background: var(--on-soft); }
+button:disabled { opacity: .35; cursor: not-allowed; }
+#switches button { min-width: 6rem; font: 600 1.05rem ui-monospace, monospace; }
+.picker { display: grid; gap: .5rem; }
+.hint { color: var(--muted); }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 .35rem; }
+
+/* ---------- Layout ---------- */
+.workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; margin-top: .75rem; align-items: start; }
+
+/* Dotted schematic paper */
+.board {
+  margin-top: .75rem; padding: .75rem; border: 1px solid var(--line); border-radius: 8px;
+  background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 18px 18px var(--panel);
+}
+svg { display: block; width: 100%; height: auto; max-height: 420px; }
+
+/* ---------- Circuit ---------- */
+.wire { fill: none; stroke: var(--off); stroke-width: 2.5; }
+.wire.on { stroke: var(--on); stroke-width: 3.5; }
+.dot { fill: var(--off); }
+.dot.on { fill: var(--on); }
+.gate { fill: var(--panel); stroke: var(--text); stroke-width: 2; }
+.arc { fill: none; }
+svg text { fill: var(--text); font: 600 14px ui-monospace, monospace; }
+svg .small { font-size: 10px; fill: var(--muted); }
+
+/* ---------- Truth table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: center; font-family: ui-monospace, monospace; background: var(--panel); }
+th, td { border: 1px solid var(--line); padding: .4rem .5rem; }
+.output { border-left: 3px solid var(--muted); }
+tr.active td { background: var(--on-soft); font-weight: 700; }
+tr.active td:first-child { box-shadow: inset 4px 0 var(--on); }
+
+/* ---------- Solver ---------- */
+.workspace:has(.fields) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.fields { display: grid; gap: .75rem; }
+.fields input { display: block; width: 100%; margin-top: .25rem; }
+.step { border-left: 3px solid var(--on); padding-left: .75rem; margin: 0 0 1rem; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.error { color: var(--warn); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .workspace, .workspace:has(.fields) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Printable lab sheet ---------- */
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff; --panel: #fff; --text: #000; --muted: #333;
+    --line: #999; --off: #888; --on: #006b38; --on-soft: #ddd;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { padding: 0; max-width: none; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .workspace { display: block; }
+  .board { background: none; }
+  svg { max-height: 120mm; }
+  .table-wrap { margin-top: 1rem; }
+  tr { break-inside: avoid; }
+}
